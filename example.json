@@ -1,0 +1,37 @@
+{
+  "policy": {
+    "as_of": "2026-12-01T12:00:00Z"
+  },
+  "result": [
+    {
+      "number": "SOC-41",
+      "priority": "1",
+      "opened_at": "2026-12-01T11:00Z",
+      "first_acknowledged_at": "2026-12-01T11:08Z"
+    },
+    {
+      "number": "SOC-42",
+      "priority": "1",
+      "opened_at": "2026-12-01T11:20Z",
+      "first_acknowledged_at": "2026-12-01T11:32Z"
+    },
+    {
+      "number": "SOC-43",
+      "priority": "1",
+      "opened_at": "2026-12-01T11:35Z",
+      "first_acknowledged_at": null
+    },
+    {
+      "number": "SOC-44",
+      "priority": "1",
+      "opened_at": "2026-12-01T11:50Z",
+      "first_acknowledged_at": null
+    },
+    {
+      "number": "SOC-45",
+      "priority": "2",
+      "opened_at": "2026-12-01T11:20Z",
+      "first_acknowledged_at": null
+    }
+  ]
+}

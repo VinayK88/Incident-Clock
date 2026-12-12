@@ -1,0 +1,57 @@
+{
+  "target": "Will an incident miss its first acknowledgment target?",
+  "cutoff": "2025-04-25",
+  "trained": 479,
+  "excluded": 1,
+  "tested": 120,
+  "base_brier": 0.2069,
+  "model_brier": 0.1289,
+  "test_rate": 0.2833,
+  "review_budget": 24,
+  "positives_found": 19,
+  "precision": 0.7917,
+  "calibration": [
+    {
+      "count": 61,
+      "predicted": 0.0975,
+      "observed": 0.0328
+    },
+    {
+      "count": 35,
+      "predicted": 0.2836,
+      "observed": 0.3714
+    },
+    {
+      "count": 17,
+      "predicted": 0.5058,
+      "observed": 0.7647
+    },
+    {
+      "count": 7,
+      "predicted": 0.7153,
+      "observed": 0.8571
+    }
+  ],
+  "model": {
+    "mean": [
+      2.0709812108559498,
+      30.039665970772443,
+      6.7306889352818375,
+      50.41753653444676
+    ],
+    "scale": [
+      0.8142604760273249,
+      17.050107068187284,
+      3.3867785645360935,
+      29.694284073979656
+    ],
+    "weights": [
+      -1.5675946343688498,
+      -0.3710588124880601,
+      0.8504924233300787,
+      -0.6208087513675953,
+      0.34220576113980233
+    ],
+    "prevalence": 0.22129436325678498
+  }
+}
