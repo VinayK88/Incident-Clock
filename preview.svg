@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 459" width="960" height="459" role="img" aria-labelledby="title">
+<title id="title">Response deadlines at 2026-12-01T12:00:00+00:00</title>
+<rect width="960" height="459" rx="20" fill="#0b1526"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="40" font-size="14" fill="#ff9685" font-weight="700" text-anchor="start">SOC PERFORMANCE</text>
+<text x="924" y="40" font-size="14" fill="#b2c4d9" font-weight="400" text-anchor="end">2026-12-01   12:00 UTC</text>
+<text x="34" y="87" font-size="35" fill="#edf5ff" font-weight="700" text-anchor="start">Response deadlines</text>
+<rect x="36" y="110" width="288" height="91" rx="10" fill="#16263c"/>
+<text x="53" y="139" font-size="16" fill="#b2c4d9" font-weight="400" text-anchor="start">Incidents</text>
+<text x="52" y="181" font-size="32" fill="#ff9685" font-weight="700" text-anchor="start">5</text>
+<rect x="336" y="110" width="288" height="91" rx="10" fill="#16263c"/>
+<text x="353" y="139" font-size="16" fill="#b2c4d9" font-weight="400" text-anchor="start">Breaches</text>
+<text x="352" y="181" font-size="32" fill="#ff9685" font-weight="700" text-anchor="start">2</text>
+<rect x="636" y="110" width="288" height="91" rx="10" fill="#16263c"/>
+<text x="653" y="139" font-size="16" fill="#b2c4d9" font-weight="400" text-anchor="start">Open breaches</text>
+<text x="652" y="181" font-size="32" fill="#ff9685" font-weight="700" text-anchor="start">1</text>
+<text x="36" y="245" font-size="19" fill="#edf5ff" font-weight="700" text-anchor="start">Total minutes over target by severity</text>
+<text x="36" y="289" font-size="16" fill="#edf5ff" font-weight="400" text-anchor="start">P1</text>
+<rect x="256" y="276" width="538" height="14" rx="7" fill="#243850"/>
+<rect x="256" y="276" width="322.800" height="14" rx="7" fill="#ff9685"/>
+<text x="924" y="289" font-size="17" fill="#edf5ff" font-weight="700" text-anchor="end">45</text>
+<text x="36" y="336" font-size="16" fill="#edf5ff" font-weight="400" text-anchor="start">P2</text>
+<rect x="256" y="323" width="538" height="14" rx="7" fill="#243850"/>
+<rect x="256" y="323" width="215.200" height="14" rx="7" fill="#ff9685"/>
+<text x="924" y="336" font-size="17" fill="#edf5ff" font-weight="700" text-anchor="end">30</text>
+<text x="36" y="383" font-size="16" fill="#edf5ff" font-weight="400" text-anchor="start">P3</text>
+<rect x="256" y="370" width="538" height="14" rx="7" fill="#243850"/>
+<text x="924" y="383" font-size="17" fill="#edf5ff" font-weight="700" text-anchor="end">0</text>
+<text x="36" y="436" font-size="13" fill="#b2c4d9" font-weight="400" text-anchor="start">SYNTHETIC SAMPLE</text>
+<text x="924" y="436" font-size="13" fill="#b2c4d9" font-weight="400" text-anchor="end">3 of 3 groups</text>
+</g></svg>
