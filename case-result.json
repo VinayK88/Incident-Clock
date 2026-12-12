@@ -1,0 +1,48 @@
+{
+  "as_of": "2026-12-01T12:00:00+00:00",
+  "metrics": {
+    "Incidents": 5,
+    "Breaches": 1,
+    "Open breaches": 1,
+    "P1 p90 min": 12.0
+  },
+  "evidence": [
+    {
+      "incident": "SOC-43",
+      "severity": "P1",
+      "pending": true,
+      "target_min": 15,
+      "overdue_min": 10.0,
+      "decision": "Page responder"
+    },
+    {
+      "incident": "SOC-44",
+      "severity": "P1",
+      "minutes_left": 5.0
+    },
+    {
+      "incident": "SOC-45",
+      "severity": "P2",
+      "minutes_left": 20.0
+    }
+  ],
+  "by_severity": {
+    "P1": {
+      "open": 2,
+      "breaches": 1,
+      "acknowledged": 2,
+      "p90_min": 12.0
+    },
+    "P2": {
+      "open": 1,
+      "breaches": 0,
+      "acknowledged": 0,
+      "p90_min": null
+    }
+  },
+  "overrun_minutes": {
+    "P1": 10.0,
+    "P2": 0.0,
+    "P3": 0.0
+  }
+}

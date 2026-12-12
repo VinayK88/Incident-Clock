@@ -6,6 +6,38 @@ Measure acknowledgment delays while accounting for unresolved incidents.
 
 [Dashboard build and tests](https://github.com/VinayK88/Incident-Clock/actions/workflows/tests.yml) · [Analysis](studio.py) · [Scenario tests](test_studio.py) · [CSV format](sample.csv)
 
+## Field example · Incident handoff at shift change
+
+The closed P1 cases met their targets. Which open cases still need a responder before the next shift?
+
+The acknowledged P1 p90 is 12 minutes, below the 15-minute target. **SOC-43** is already ten minutes overdue. SOC-44 has five minutes left and SOC-45 has twenty. These are acknowledgment deadlines only.
+
+**Operational decision**  
+The shift lead escalates SOC-43 immediately and confirms ownership of SOC-44 before 12:05 UTC. Record actual human acknowledgments and rerun with the next cutoff. Keep historical breaches in the review even after someone responds.
+
+**Try the fictional airline case**
+
+```sh
+python3 case_study.py --html > case-report.html
+```
+
+[Input CSV](case.csv) · [Policy and cutoff](case.json) · [Expected evidence](case-result.json) · [Decision test](test_case.py)
+
+<details>
+<summary>Using an operational export</summary>
+
+Export one row per incident from the case system. Use creation time and the first human acknowledgment. Map unresolved acknowledgments to open. Avoid substituting automatic assignment or closure time.
+
+Match the example headers and update the policy cutoff to the export time. Keep sensitive files outside this repository. Run locally with Python 3.11 or later.
+
+```sh
+python3 case_study.py --csv /path/to/export.csv --policy /path/to/policy.json > /path/to/result.json
+```
+
+The sample snapshot is December 1, 2026 at 12:00 UTC. This is a read-only exercise with fictional records. The script does not connect to enterprise systems or apply changes.
+
+</details>
+
 ## Response time with incomplete observations
 
 For P1 incidents, the closed-only mean capped at 15 minutes is **7.21 minutes**. Including censored cases using restricted mean survival time gives **8.24 minutes** with a **7.52–8.97 minute** bootstrap interval.
