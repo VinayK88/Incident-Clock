@@ -1,6 +1,52 @@
 # Incident Clock
 
-Measure time to acknowledgment and surface overdue open incidents by severity.
+Measure acknowledgment delays while accounting for unresolved incidents.
+
+![Estimated share still waiting and sensitivity across five settings](scenario.svg)
+
+[Dashboard build and tests](https://github.com/VinayK88/Incident-Clock/actions/workflows/tests.yml) · [Analysis](studio.py) · [Scenario tests](test_studio.py) · [CSV format](sample.csv)
+
+## What can the closed-ticket percentile hide?
+
+At the original response targets, **109 of 600 incidents** are already late and **115 remain undecided**. The final breach fraction can still range from 18.2% to 37.3%. Those are outcome bounds, not confidence intervals.
+
+These results come from a seeded synthetic dataset as of December 1, 2026 at noon UTC. The model runs locally with Python 3.11+ and the standard library.
+
+## Explore the scenarios
+
+```sh
+git clone https://github.com/VinayK88/Incident-Clock.git
+cd Incident-Clock
+python3 studio.py > dashboard.html
+```
+
+Open **dashboard.html** in a browser. Select a setting under **Target multiplier**, filter the table by status, then select **Inspect** for the evidence. Export filtered JSON includes all matching pages. The chart and headline numbers always describe the full scenario.
+
+You can also download **Incident-Clock-demo** from a successful GitHub Actions run while the artifact is available. Extract the archive before opening the dashboard.
+
+### Method and assumptions
+
+For each severity, estimate the probability of still waiting at time t using the Kaplan–Meier product of (1 − events / at risk). Open incidents are censored at the cutoff. At a tie, acknowledgments use the risk set before censoring. Curves stop when observations run out. Changing targets rescales time and reclassifies the same incidents. It does not accelerate response.
+
+Curves stop at the last observed time or twice the target. Informative censoring can bias estimates. Bounds use raw outcomes.
+
+### Reproduce or replace the dataset
+
+```sh
+python3 studio.py --format csv > demo.csv
+python3 studio.py demo.csv --as-of 2026-12-01T12:00:00Z > replay.html
+python3 studio.py --format json > scenarios.json
+python3 figure.py > scenario.svg
+python3 -m unittest discover -v
+```
+
+For a local export, substitute its filename and actual cutoff. The dashboard embeds evidence for all five settings, even when filters hide rows. Keep real reports private. For large inputs, start with a bounded cohort because the browser loads all scenarios into memory.
+
+---
+
+## Single-snapshot CLI
+
+The smaller [sample.csv](sample.csv) below is a separate worked example for checking individual decisions by hand.
 
 ![Total minutes over target by severity. Synthetic data from the included CSV.](preview.svg)
 
@@ -20,11 +66,9 @@ Measure time to acknowledgment and surface overdue open incidents by severity.
 
 Treat the open queue and the historical percentile as separate measures.
 
-## Run it locally
+### Run the snapshot report
 
 ```sh
-git clone https://github.com/VinayK88/Incident-Clock.git
-cd Incident-Clock
 python3 incident_clock.py --format html > report.html
 ```
 
@@ -56,7 +100,7 @@ python3 incident_clock.py /path/to/export.csv --as-of 2026-12-01T12:00:00Z --fai
 
 Keep real exports and reports private. HTML contains the evidence even when a row is filtered out. The tool only reads supplied records. Verify findings with the responsible team before acting.
 
-## Reproduce the visual
+### Reproduce the snapshot visual
 
 ```sh
 python3 -m unittest discover -v

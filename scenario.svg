@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 592" width="1200" height="592">
+<g font-family="DejaVu Sans, sans-serif" font-size="13" fill="#344866">
+<rect x="0" y="0" width="1200" height="592" rx="22" fill="#eef3f9"/>
+<rect x="0" y="0" width="1200" height="116" rx="22" fill="#0d1e38"/>
+<rect x="0" y="94" width="1200" height="22" rx="0" fill="#0d1e38"/>
+<text x="32" y="37" font-size="15" fill="#b3c0ff" font-weight="700" text-anchor="start">INCIDENT CLOCK    /    SCENARIO EXPLORER</text>
+<text x="30" y="86" font-size="35" fill="white" font-weight="700" text-anchor="start">Response reliability</text>
+<text x="1168" y="38" font-size="14" fill="#b7c9de" font-weight="400" text-anchor="end">SYNTHETIC DATA     /     01 DEC 2026</text>
+<text x="1168" y="84" font-size="20" fill="white" font-weight="700" text-anchor="end">Target multiplier   ·   100%</text>
+<rect x="24" y="134" width="279" height="112" rx="14" fill="white"/>
+<text x="42" y="160" font-size="14" fill="#52647e" font-weight="700" text-anchor="start">INCIDENTS</text>
+<text x="40" y="202" font-size="32" fill="#494bc2" font-weight="700" text-anchor="start">600</text>
+<text x="42" y="229" font-size="14" fill="#52647e" font-weight="400" text-anchor="start">All severity levels</text>
+<rect x="315" y="134" width="279" height="112" rx="14" fill="white"/>
+<text x="333" y="160" font-size="14" fill="#52647e" font-weight="700" text-anchor="start">KNOWN BREACHES</text>
+<text x="331" y="202" font-size="32" fill="#494bc2" font-weight="700" text-anchor="start">109</text>
+<text x="333" y="229" font-size="14" fill="#52647e" font-weight="400" text-anchor="start">Includes overdue open cases</text>
+<rect x="606" y="134" width="279" height="112" rx="14" fill="white"/>
+<text x="624" y="160" font-size="14" fill="#52647e" font-weight="700" text-anchor="start">UNDECIDED</text>
+<text x="622" y="202" font-size="32" fill="#494bc2" font-weight="700" text-anchor="start">115</text>
+<text x="624" y="229" font-size="14" fill="#52647e" font-weight="400" text-anchor="start">Pending within target</text>
+<rect x="897" y="134" width="279" height="112" rx="14" fill="white"/>
+<text x="915" y="160" font-size="14" fill="#52647e" font-weight="700" text-anchor="start">BREACH BOUNDS</text>
+<text x="913" y="202" font-size="32" fill="#494bc2" font-weight="700" text-anchor="start">18.2–37.3%</text>
+<text x="915" y="229" font-size="14" fill="#52647e" font-weight="400" text-anchor="start">Best to worst final outcome</text>
+<rect x="24" y="264" width="770" height="305" rx="14" fill="white"/>
+<text x="47" y="299" font-size="20" fill="#1a2c48" font-weight="700" text-anchor="start">Estimated share still waiting</text>
+<text x="47" y="324" font-size="14" fill="#52647e" font-weight="400" text-anchor="start">Kaplan–Meier · red P1 · violet P2 · green P3 · time as a multiple of target</text>
+<g transform="translate(47 332)"><rect x="50" y="10" width="640" height="1" rx="3" fill="#e5ebf3"><title></title></rect><text x="45" y="15" text-anchor="end">100%</text><text x="50" y="208" text-anchor="middle">0×</text><rect x="50" y="54" width="640" height="1" rx="3" fill="#e5ebf3"><title></title></rect><text x="45" y="59" text-anchor="end">75%</text><text x="210" y="208" text-anchor="middle">0.5×</text><rect x="50" y="98" width="640" height="1" rx="3" fill="#e5ebf3"><title></title></rect><text x="45" y="103" text-anchor="end">50%</text><text x="370" y="208" text-anchor="middle">1×</text><rect x="50" y="142" width="640" height="1" rx="3" fill="#e5ebf3"><title></title></rect><text x="45" y="147" text-anchor="end">25%</text><text x="530" y="208" text-anchor="middle">1.5×</text><rect x="50" y="186" width="640" height="1" rx="3" fill="#e5ebf3"><title></title></rect><text x="45" y="191" text-anchor="end">0%</text><text x="690" y="208" text-anchor="middle">2×</text><rect x="369" y="10" width="2" height="176" rx="3" fill="#8795ae"><title></title></rect><path d="M50 10 H50.00 V10.00 H71.33 V16.90 H92.67 V22.77 H114.00 V34.86 H135.33 V56.98 H156.67 V75.77 H178.00 V91.15 H199.33 V99.06 H220.67 V112.23 H242.00 V119.32 H263.33 V129.69 H284.67 V134.26 H306.00 V142.10 H327.33 V145.23 H348.67 V149.94 H370.00 V151.58 H391.33 V155.02 H412.67 V158.46 H434.00 V160.30 H455.33 V163.97 H476.67 V165.81 H498.00 V167.64 H519.33 V171.31 H540.67 V173.15 H583.33 V173.15 H604.67 V173.15 H647.33 V173.15 H690.00 V173.15 H690" stroke="#df605f" stroke-width="2.6" fill="none"/><path d="M50 10 H50.00 V10.00 H55.33 V10.00 H60.67 V10.00 H66.00 V10.60 H71.33 V11.22 H76.67 V13.06 H82.00 V14.30 H87.33 V16.15 H92.67 V18.03 H98.00 V19.28 H103.33 V22.41 H108.67 V28.12 H114.00 V32.56 H119.33 V32.56 H124.67 V36.38 H130.00 V37.66 H135.33 V41.53 H140.67 V43.49 H146.00 V44.80 H151.33 V45.47 H156.67 V51.52 H162.00 V54.92 H167.33 V59.04 H172.67 V63.89 H178.00 V65.99 H183.33 V69.47 H188.67 V75.79 H194.00 V82.19 H199.33 V83.63 H204.67 V86.52 H210.00 V91.60 H215.33 V93.05 H220.67 V96.00 H226.00 V96.74 H231.33 V99.72 H236.67 V102.69 H242.00 V107.94 H247.33 V111.70 H252.67 V113.20 H263.33 V113.20 H268.67 V113.20 H274.00 V114.00 H279.33 V115.60 H284.67 V117.22 H290.00 V118.84 H300.67 V120.45 H306.00 V123.69 H316.67 V125.31 H322.00 V127.80 H327.33 V128.66 H332.67 V131.23 H338.00 V131.23 H343.33 V132.97 H348.67 V135.57 H354.00 V136.44 H359.33 V136.44 H364.67 V139.10 H370.00 V140.00 H375.33 V140.92 H380.67 V140.92 H386.00 V141.88 H391.33 V142.84 H396.67 V144.76 H402.00 V144.76 H407.33 V144.76 H412.67 V145.76 H418.00 V145.76 H423.33 V145.76 H428.67 V146.82 H434.00 V146.82 H444.67 V146.82 H455.33 V146.82 H460.67 V148.01 H471.33 V150.38 H503.33 V151.57 H514.00 V152.80 H519.33 V155.26 H530.00 V156.49 H535.33 V159.06 H562.00 V160.34 H567.33 V160.34 H583.33 V161.69 H599.33 V161.69 H610.00 V163.12 H615.33 V164.55 H636.67 V165.98 H647.33 V165.98 H658.00 V165.98 H674.00 V167.65 H690" stroke="#494bc2" stroke-width="2.6" fill="none"/><path d="M50 10 H50.00 V10.00 H56.67 V10.00 H62.00 V10.00 H63.33 V10.00 H70.00 V11.18 H72.67 V12.36 H78.00 V13.54 H79.33 V14.72 H86.00 V15.91 H87.33 V15.91 H100.67 V17.10 H102.00 V17.10 H103.33 V18.29 H108.67 V19.49 H112.67 V20.69 H115.33 V21.90 H118.00 V23.10 H119.33 V24.32 H120.67 V25.53 H122.00 V26.75 H123.33 V26.75 H128.67 V27.98 H136.67 V29.22 H138.00 V30.45 H142.00 V31.69 H146.00 V31.69 H147.33 V31.69 H148.67 V34.22 H150.00 V35.48 H154.00 V38.01 H155.33 V39.28 H156.67 V40.54 H158.00 V41.81 H159.33 V41.81 H160.67 V43.08 H162.00 V45.63 H163.33 V46.91 H164.67 V48.19 H167.33 V52.01 H168.67 V53.29 H170.00 V55.84 H172.67 V57.12 H174.00 V58.39 H175.33 V59.67 H176.67 V60.95 H178.00 V62.22 H183.33 V63.50 H191.33 V64.79 H194.00 V66.08 H196.67 V67.37 H199.33 V67.37 H200.67 V68.67 H202.00 V69.97 H203.33 V69.97 H206.00 V71.31 H211.33 V72.64 H212.67 V73.98 H214.00 V75.31 H219.33 V76.64 H227.33 V77.98 H230.00 V79.31 H231.33 V80.64 H232.67 V81.98 H234.00 V84.64 H235.33 V84.64 H236.67 V87.35 H238.00 V88.70 H244.67 V90.07 H246.00 V91.44 H247.33 V92.83 H248.67 V94.22 H254.00 V97.00 H255.33 V98.39 H260.67 V99.81 H264.67 V101.22 H267.33 V102.63 H268.67 V102.63 H276.67 V104.07 H278.00 V104.07 H283.33 V105.53 H286.00 V107.00 H290.00 V107.00 H294.00 V108.49 H296.67 V108.49 H299.33 V110.01 H300.67 V111.56 H306.00 V111.56 H310.00 V113.14 H331.33 V114.72 H340.67 V114.72 H344.67 V116.34 H355.33 V119.58 H358.00 V121.20 H359.33 V122.82 H372.67 V124.44 H376.67 V126.06 H378.00 V127.68 H383.33 V130.92 H384.67 V130.92 H403.33 V132.59 H404.67 V134.26 H407.33 V135.93 H410.00 V139.27 H414.00 V140.94 H419.33 V142.61 H427.33 V144.28 H438.00 V145.94 H440.67 V145.94 H444.67 V145.94 H456.67 V145.94 H470.00 V145.94 H471.33 V147.95 H472.67 V147.95 H482.00 V147.95 H492.67 V150.19 H515.33 V150.19 H520.67 V152.57 H522.00 V154.96 H527.33 V154.96 H530.00 V154.96 H536.67 V154.96 H548.67 V158.06 H588.67 V161.17 H611.33 V164.27 H686.00 V167.38 H688.67 V167.38 H690" stroke="#199881" stroke-width="2.6" fill="none"/></g>
+<rect x="810" y="264" width="372" height="305" rx="14" fill="#112442"/>
+<text x="835" y="300" font-size="14" fill="#b3c0ff" font-weight="700" text-anchor="start">POLICY SENSITIVITY</text>
+<text x="835" y="331" font-size="19" fill="white" font-weight="700" text-anchor="start">Breaches by setting</text>
+<text x="835" y="368" font-size="15" fill="white" font-weight="400" text-anchor="start">50%</text>
+<rect x="900" y="357" width="188" height="12" rx="6" fill="#304866"/>
+<rect x="900" y="357" width="188.0" height="12" rx="6" fill="#8ca6c5"/>
+<text x="1155" y="368" font-size="15" fill="white" font-weight="700" text-anchor="end">282</text>
+<text x="835" y="403" font-size="15" fill="white" font-weight="400" text-anchor="start">75%</text>
+<rect x="900" y="392" width="188" height="12" rx="6" fill="#304866"/>
+<rect x="900" y="392" width="112.66666666666667" height="12" rx="6" fill="#8ca6c5"/>
+<text x="1155" y="403" font-size="15" fill="white" font-weight="700" text-anchor="end">169</text>
+<text x="835" y="438" font-size="15" fill="white" font-weight="400" text-anchor="start">100%</text>
+<rect x="900" y="427" width="188" height="12" rx="6" fill="#304866"/>
+<rect x="900" y="427" width="72.66666666666667" height="12" rx="6" fill="#b3c0ff"/>
+<text x="1155" y="438" font-size="15" fill="white" font-weight="700" text-anchor="end">109</text>
+<text x="835" y="473" font-size="15" fill="white" font-weight="400" text-anchor="start">125%</text>
+<rect x="900" y="462" width="188" height="12" rx="6" fill="#304866"/>
+<rect x="900" y="462" width="46.666666666666664" height="12" rx="6" fill="#8ca6c5"/>
+<text x="1155" y="473" font-size="15" fill="white" font-weight="700" text-anchor="end">70</text>
+<text x="835" y="508" font-size="15" fill="white" font-weight="400" text-anchor="start">150%</text>
+<rect x="900" y="497" width="188" height="12" rx="6" fill="#304866"/>
+<rect x="900" y="497" width="28.0" height="12" rx="6" fill="#8ca6c5"/>
+<text x="1155" y="508" font-size="15" fill="white" font-weight="700" text-anchor="end">42</text>
+<text x="835" y="546" font-size="14" fill="#bdd0e9" font-weight="400" text-anchor="start">Highlighted bar = baseline</text>
+</g></svg>
