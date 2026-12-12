@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 336" width="1100" height="336" role="img" aria-labelledby="heading description">
+<title id="heading">Three incidents await acknowledgment</title><desc id="description">SOC-43 is ten minutes late. SOC-44 has five minutes remaining and SOC-45 has twenty.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1100" height="336" rx="20" fill="#f3f7fc"/>
+<rect x="0" y="0" width="1100" height="80" rx="20" fill="#10223c"/>
+<rect x="0" y="56" width="1100" height="24" rx="0" fill="#10223c"/>
+<text x="30" y="50" font-weight="700" font-size="27" fill="#ffffff" text-anchor="start">Three incidents await acknowledgment</text>
+<text x="1070" y="48" font-weight="600" font-size="18" fill="#c5d6ec" text-anchor="end">FICTIONAL CASE   /   12:00 UTC</text>
+<text x="254" y="119" font-weight="700" font-size="16" fill="#465f78" text-anchor="middle">11:45</text>
+<path d="M254 131L254 278" stroke="#d4dfec" stroke-width="2"/>
+<text x="334" y="119" font-weight="700" font-size="16" fill="#465f78" text-anchor="middle">11:50</text>
+<path d="M334 131L334 278" stroke="#d4dfec" stroke-width="2"/>
+<text x="494" y="119" font-weight="700" font-size="16" fill="#465f78" text-anchor="middle">Noon</text>
+<path d="M494 131L494 278" stroke="#d4dfec" stroke-width="2"/>
+<text x="574" y="119" font-weight="700" font-size="16" fill="#465f78" text-anchor="middle">12:05</text>
+<path d="M574 131L574 278" stroke="#d4dfec" stroke-width="2"/>
+<text x="654" y="119" font-weight="700" font-size="16" fill="#465f78" text-anchor="middle">12:10</text>
+<path d="M654 131L654 278" stroke="#d4dfec" stroke-width="2"/>
+<text x="814" y="119" font-weight="700" font-size="16" fill="#465f78" text-anchor="middle">12:20</text>
+<path d="M814 131L814 278" stroke="#d4dfec" stroke-width="2"/>
+<text x="30" y="164" font-weight="700" font-size="19" fill="#10223c" text-anchor="start">SOC-43   /   P1</text>
+<path d="M241 157L825 157" stroke="#d4dfec" stroke-width="2"/>
+<path d="M494 157L334 157" stroke="#b6273a" stroke-width="9"/>
+<circle cx="334" cy="157" r="10" fill="#b6273a"/>
+<rect x="872" y="135" width="197" height="44" rx="9" fill="#ffeaed"/>
+<text x="970.5" y="164" font-weight="700" font-size="18" fill="#b6273a" text-anchor="middle">10 min late</text>
+<text x="30" y="215" font-weight="700" font-size="19" fill="#10223c" text-anchor="start">SOC-44   /   P1</text>
+<path d="M241 208L825 208" stroke="#d4dfec" stroke-width="2"/>
+<path d="M494 208L574 208" stroke="#4848bb" stroke-width="9"/>
+<circle cx="574" cy="208" r="10" fill="#4848bb"/>
+<rect x="872" y="186" width="197" height="44" rx="9" fill="#ffffff"/>
+<text x="970.5" y="215" font-weight="700" font-size="18" fill="#4848bb" text-anchor="middle">5 min left</text>
+<text x="30" y="266" font-weight="700" font-size="19" fill="#10223c" text-anchor="start">SOC-45   /   P2</text>
+<path d="M241 259L825 259" stroke="#d4dfec" stroke-width="2"/>
+<path d="M494 259L814 259" stroke="#4848bb" stroke-width="9"/>
+<circle cx="814" cy="259" r="10" fill="#4848bb"/>
+<rect x="872" y="237" width="197" height="44" rx="9" fill="#ffffff"/>
+<text x="970.5" y="266" font-weight="700" font-size="18" fill="#4848bb" text-anchor="middle">20 min left</text>
+<path d="M494 130L494 280" stroke="#10223c" stroke-width="3"/>
+<text x="30" y="310" font-weight="500" font-size="18" fill="#465f78" text-anchor="start">Each dot marks a deadline. The two acknowledged P1 incidents both met their targets.</text>
+</g></svg>

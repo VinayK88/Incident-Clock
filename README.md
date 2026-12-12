@@ -1,116 +1,111 @@
 # Incident Clock
 
-Measure acknowledgment delays while accounting for unresolved incidents.
+[![Python checks](https://github.com/VinayK88/Incident-Clock/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/VinayK88/Incident-Clock/actions/workflows/tests.yml) &nbsp; **Python 3.11+** · Standard library · Offline · Read-only
 
-![Estimated share still waiting and sensitivity across five settings](scenario.svg)
+Prioritize overdue incidents and measure response time without dropping cases that are still waiting for acknowledgment.
 
-[Dashboard build and tests](https://github.com/VinayK88/Incident-Clock/actions/workflows/tests.yml) · [Analysis](studio.py) · [Scenario tests](test_studio.py) · [CSV format](sample.csv)
+[Quick start](#quick-start) · [Dashboard](#interactive-dashboard) · [Benchmark](#synthetic-benchmark) · [Your data](#use-your-own-data) · [Reference](#technical-reference)
 
-## Field example · Incident handoff at shift change
+![SOC-43 is ten minutes overdue. SOC-44 has five minutes left and SOC-45 has twenty.](case-map.svg)
 
-The closed P1 cases met their targets. Which open cases still need a responder before the next shift?
+**Escalate SOC-43 now.** The two acknowledged P1 cases have a 90th percentile of 12 minutes, within the 15-minute target. That statistic excludes two open P1 cases. Confirm ownership of SOC-44 before 12:05 UTC.
 
-The acknowledged P1 p90 is 12 minutes, below the 15-minute target. **SOC-43** is already ten minutes overdue. SOC-44 has five minutes left and SOC-45 has twenty. These are acknowledgment deadlines only.
+*Fictional airline case · December 1, 2026 at 12:00 UTC* &nbsp; [Input](case.csv) · [Policy](case.json) · [Evidence](case-result.json)
 
-**Operational decision**  
-The shift lead escalates SOC-43 immediately and confirms ownership of SOC-44 before 12:05 UTC. Record actual human acknowledgments and rerun with the next cutoff. Keep historical breaches in the review even after someone responds.
-
-**Try the fictional airline case**
-
-```sh
-python3 case_study.py --html > case-report.html
-```
-
-[Input CSV](case.csv) · [Policy and cutoff](case.json) · [Expected evidence](case-result.json) · [Decision test](test_case.py)
-
-<details>
-<summary>Using an operational export</summary>
-
-Export one row per incident from the case system. Use creation time and the first human acknowledgment. Map unresolved acknowledgments to open. Avoid substituting automatic assignment or closure time.
-
-Match the example headers and update the policy cutoff to the export time. Keep sensitive files outside this repository. Run locally with Python 3.11 or later.
-
-```sh
-python3 case_study.py --csv /path/to/export.csv --policy /path/to/policy.json > /path/to/result.json
-```
-
-The sample snapshot is December 1, 2026 at 12:00 UTC. This is a read-only exercise with fictional records. The script does not connect to enterprise systems or apply changes.
-
-</details>
-
-## Response time with incomplete observations
-
-For P1 incidents, the closed-only mean capped at 15 minutes is **7.21 minutes**. Including censored cases using restricted mean survival time gives **8.24 minutes** with a **7.52–8.97 minute** bootstrap interval.
-
-**Synthetic benchmark** · [Methods](analysis_engine.py) · [Results](metrics.json) · [Verification](test_benchmark.py)
-
-Integrate the Kaplan–Meier survival step function up to each severity target. Compare with the mean of completed delays capped at the same horizon. Resample incidents within severity 500 times and report percentile intervals. The output includes all three severity groups, counts of open observations and the number of supported draws.
-
-A point estimate beyond observed follow-up is withheld when survival remains positive. Intervals are withheld if any resample lacks support. Independent censoring and independent incidents are assumptions. The interval describes the adjusted mean, not the difference.
-
-<details>
-<summary>Reproduce the comparison or test a different scenario</summary>
-
-Run from the repository root with Python 3.11 or newer.
-
-```sh
-python3 benchmark.py --format input > experiment.json
-python3 benchmark.py experiment.json > evidence.json
-python3 benchmark.py experiment.json --format html > evaluation.html
-python3 -m unittest discover -v
-```
-
-Edit the generated JSON to change assumptions or replace the example records. Open **evaluation.html** to filter the underlying evidence. The GitHub Actions demo archive includes both this report and the original interactive dashboard. Only synthetic inputs belong in public artifacts.
-
-</details>
-
-## What can the closed-ticket percentile hide?
-
-At the original response targets, **109 of 600 incidents** are already late and **115 remain undecided**. The final breach fraction can still range from 18.2% to 37.3%. Those are outcome bounds, not confidence intervals.
-
-These results come from a seeded synthetic dataset as of December 1, 2026 at noon UTC. The model runs locally with Python 3.11+ and the standard library.
-
-## Explore the scenarios
+## Quick start
 
 ```sh
 git clone https://github.com/VinayK88/Incident-Clock.git
 cd Incident-Clock
+python3 case_study.py --html > case-report.html
 python3 studio.py > dashboard.html
 ```
 
-Open **dashboard.html** in a browser. Select a setting under **Target multiplier**, filter the table by status, then select **Inspect** for the evidence. Export filtered JSON includes all matching pages. The chart and headline numbers always describe the full scenario.
+Open `case-report.html` to inspect the case above or `dashboard.html` to explore a larger synthetic dataset.
 
-You can also download **Incident-Clock-demo** from a successful GitHub Actions run while the artifact is available. Extract the archive before opening the dashboard.
+**Prefer a ready-made demo?** Open a [successful workflow run](https://github.com/VinayK88/Incident-Clock/actions/workflows/tests.yml), download `Incident-Clock-demo` from **Artifacts** and unzip it. The archive also includes the benchmark report and JSON evidence.
 
-### Method and assumptions
+## Interactive dashboard
 
-For each severity, estimate the probability of still waiting at time t using the Kaplan–Meier product of (1 − events / at risk). Open incidents are censored at the cutoff. At a tie, acknowledgments use the risk set before censoring. Curves stop when observations run out. Changing targets rescales time and reclassifies the same incidents. It does not accelerate response.
+At **100%** of the original targets, 109 of 600 incidents are late and 115 remain undecided. Final breaches could range from **18.2% to 37.3%**. These bounds represent possible outcomes, not a confidence interval.
 
-Curves stop at the last observed time or twice the target. Informative censoring can bias estimates. Bounds use raw outcomes.
+[![Estimated share still waiting and sensitivity across five settings. Synthetic dashboard preview.](scenario.svg)](scenario.svg)
 
-### Reproduce or replace the dataset
+Choose a setting, filter the queue and select **Inspect** to see the evidence. **Export filtered JSON** includes matches from every page. The charts always show the full scenario.
+
+<details>
+<summary>How to read the chart and reproduce the dashboard</summary>
+
+The chart estimates the share still waiting by severity. At tied times, acknowledgments are counted before censoring. Each curve stops at the last observation or twice the target. Changing the target reclassifies the same incidents without changing elapsed time.
 
 ```sh
 python3 studio.py --format csv > demo.csv
 python3 studio.py demo.csv --as-of 2026-12-01T12:00:00Z > replay.html
 python3 studio.py --format json > scenarios.json
 python3 figure.py > scenario.svg
-python3 -m unittest discover -v
 ```
 
-For a local export, substitute its filename and actual cutoff. The dashboard embeds evidence for all five settings, even when filters hide rows. Keep real reports private. For large inputs, start with a bounded cohort because the browser loads all scenarios into memory.
+[Scenario model](studio.py) · [Dashboard template](template.html) · [Visual generator](figure.py) · [Scenario tests](test_studio.py)
 
----
+</details>
 
-## Single-snapshot CLI
+## Synthetic benchmark
 
-The smaller [sample.csv](sample.csv) below is a separate worked example for checking individual decisions by hand.
+### How much waiting time do closed cases hide?
 
-![Total minutes over target by severity. Synthetic data from the included CSV.](preview.svg)
+| Severity | Time limit | Closed cases only | Censoring-adjusted mean |
+| --- | ---: | ---: | ---: |
+| P1 | 15 min | 7.21 min | 8.24 min |
+| P2 | 60 min | 31.14 min | 36.59 min |
+| P3 | 240 min | 141.73 min | 160.62 min |
 
-**SOC performance** · Python 3.11+ · Standard library · Offline
+Both means cap waiting time at the severity target. For P1, the **95% bootstrap interval is 7.52–8.97 minutes** for the adjusted mean. The interval does not estimate the difference between methods.
 
-## What the sample reveals
+[Results](metrics.json) · [Algorithm](analysis_engine.py) · [Tests](test_benchmark.py)
+
+<details>
+<summary>Method, assumptions and reproduction steps</summary>
+
+An open incident contributes its observed wait up to the cutoff. The engine integrates the Kaplan–Meier survival curve to the severity target to estimate restricted mean waiting time. It draws 500 bootstrap samples within each severity and reports percentile intervals.
+
+**Limits**  
+If the curve still has positive survival when observations end before the target, the estimate is withheld. Every resample must support the horizon to report an interval. Dependence among incidents or informative censoring can bias interpretation.
+
+```sh
+python3 benchmark.py --format input > experiment.json
+python3 benchmark.py experiment.json > evidence.json
+python3 benchmark.py experiment.json --format html > evaluation.html
+```
+
+Edit `experiment.json` to change the data or assumptions, then rerun the last two commands. Open `evaluation.html` to filter the evidence.
+
+</details>
+
+## Use your own data
+
+Use one row per incident. Supply the opening time and first human acknowledgment, or `open` for a pending acknowledgment. Automatic assignment and closure timestamps measure different events. The P1, P2 and P3 targets are 15, 60 and 240 elapsed minutes.
+
+```csv
+incident,severity,opened,acknowledged
+```
+
+Match [case.csv](case.csv) and adapt [case.json](case.json) to your export. Set `as_of` to the snapshot time. Include a UTC offset or `Z` on every timestamp.
+
+```sh
+python3 case_study.py --csv /path/to/export.csv --policy /path/to/policy.json > result.json
+```
+
+> [!IMPORTANT]
+> Keep real exports and generated reports outside public repositories. HTML reports contain the underlying evidence even when rows are hidden. These tools work on local files and do not change live systems.
+
+## Technical reference
+
+<details>
+<summary>Single-snapshot CLI, sample output and exit codes</summary>
+
+The [small sample](sample.csv) is separate from the airline case and the larger dashboard.
+
+![Snapshot report for Incident Clock](preview.svg)
 
 **I2** is still waiting, 45 minutes beyond its P1 target. **I3** was acknowledged 30 minutes late. The P1 p90 is only 15 minutes because it excludes pending cases. **I4** has 50 minutes left.
 
@@ -124,45 +119,36 @@ The smaller [sample.csv](sample.csv) below is a separate worked example for chec
 
 Treat the open queue and the historical percentile as separate measures.
 
-### Run the snapshot report
+The snapshot shows total minutes beyond target and a separate list of open incidents within target. A zero margin means due now. The nearest-rank p90 excludes open cases. No business-hour pauses apply.
 
 ```sh
 python3 incident_clock.py --format html > report.html
-```
-
-Open `report.html` locally. Search the queue by incident, decision or evidence, expand individual findings and open **Full summary** for the underlying metrics. Filtering leaves the chart unchanged so you can compare a subset with the full snapshot.
-
-## How to read the numbers
-
-Sum minutes past target across completed and pending cases at the cutoff. Each bar shows a severity’s contribution to the total. The upcoming queue lists pending incidents still within target, sorted by time remaining. A case at exactly zero minutes is due now.
-
-Use one row per incident with its first acknowledgment timestamp or the literal open. The example targets for P1, P2 and P3 are 15, 60 and 240 elapsed minutes. Prioritize pending breaches. Nearest-rank p90 excludes pending cases, which can bias the percentile downward. Review open counts alongside it. No business-hour pauses apply.
-
-## Analyze your own export
-
-Match the header in [sample.csv](sample.csv). Every field is required. Use timestamps with UTC offsets or Z and set the cutoff to the time of your export.
-
-```csv
-incident,severity,opened,acknowledged
-```
-
-```sh
+python3 incident_clock.py --format svg > preview.svg
 python3 incident_clock.py /path/to/export.csv --as-of 2026-12-01T12:00:00Z --fail-on-findings > findings.json
 ```
 
-| Exit | Meaning |
-| --- | --- |
+Replace the example cutoff with your snapshot time. The chart shows up to eight groups. JSON includes the full analysis.
+
+| Exit code | Meaning |
+| ---: | --- |
 | 0 | Completed successfully |
-| 1 | Review items found with `--fail-on-findings` enabled |
+| 1 | Findings present with `--fail-on-findings` enabled |
 | 2 | Invalid input or arguments |
 
-Keep real exports and reports private. HTML contains the evidence even when a row is filtered out. The tool only reads supplied records. Verify findings with the responsible team before acting.
+[CLI source](incident_clock.py) · [Renderer](visuals.py) · [Report tests](test_reports.py)
 
-### Reproduce the snapshot visual
+</details>
+
+<details>
+<summary>Verify the case and run the test suite</summary>
 
 ```sh
+python3 case_study.py | diff - case-result.json
 python3 -m unittest discover -v
-python3 incident_clock.py --format svg > preview.svg
 ```
 
-The [analysis code](incident_clock.py) computes the metrics used by the [renderer](visuals.py). The [report tests](test_reports.py) compare the checked-in chart with fresh output, check threshold behavior and verify that input labels are escaped. The chart displays up to eight groups. JSON includes the complete analysis.
+The [workflow](.github/workflows/tests.yml) runs unit tests on Python 3.11 and 3.13. A separate browser job uses Playwright to test the dashboard and package the demo. Playwright is only needed for browser testing.
+
+[Case runner](case_study.py) · [Decision test](test_case.py) · [Benchmark runner](benchmark.py) · [Browser checks](browser_check.py)
+
+</details>
