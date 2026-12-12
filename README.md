@@ -6,6 +6,32 @@ Measure acknowledgment delays while accounting for unresolved incidents.
 
 [Dashboard build and tests](https://github.com/VinayK88/Incident-Clock/actions/workflows/tests.yml) · [Analysis](studio.py) · [Scenario tests](test_studio.py) · [CSV format](sample.csv)
 
+## Response time with incomplete observations
+
+For P1 incidents, the closed-only mean capped at 15 minutes is **7.21 minutes**. Including censored cases using restricted mean survival time gives **8.24 minutes** with a **7.52–8.97 minute** bootstrap interval.
+
+**Synthetic benchmark** · [Methods](analysis_engine.py) · [Results](metrics.json) · [Verification](test_benchmark.py)
+
+Integrate the Kaplan–Meier survival step function up to each severity target. Compare with the mean of completed delays capped at the same horizon. Resample incidents within severity 500 times and report percentile intervals. The output includes all three severity groups, counts of open observations and the number of supported draws.
+
+A point estimate beyond observed follow-up is withheld when survival remains positive. Intervals are withheld if any resample lacks support. Independent censoring and independent incidents are assumptions. The interval describes the adjusted mean, not the difference.
+
+<details>
+<summary>Reproduce the comparison or test a different scenario</summary>
+
+Run from the repository root with Python 3.11 or newer.
+
+```sh
+python3 benchmark.py --format input > experiment.json
+python3 benchmark.py experiment.json > evidence.json
+python3 benchmark.py experiment.json --format html > evaluation.html
+python3 -m unittest discover -v
+```
+
+Edit the generated JSON to change assumptions or replace the example records. Open **evaluation.html** to filter the underlying evidence. The GitHub Actions demo archive includes both this report and the original interactive dashboard. Only synthetic inputs belong in public artifacts.
+
+</details>
+
 ## What can the closed-ticket percentile hide?
 
 At the original response targets, **109 of 600 incidents** are already late and **115 remain undecided**. The final breach fraction can still range from 18.2% to 37.3%. Those are outcome bounds, not confidence intervals.
